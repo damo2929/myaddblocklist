@@ -26,8 +26,8 @@ Examples:
   sudo ./detect_adshield.py --db /etc/pihole/pihole-FTL.db
   PIHOLE_PASSWORD=... ./detect_adshield.py --hours 72
 
-Alerts: if a copy of the script downloads but can no longer be decoded (Ad-Shield changed
-its obfuscation), an alert goes to every channel configured in adshield.conf (see
+Alerts: if a copy of the script downloads but can no longer be decoded, or decodes with no
+domains in it (Ad-Shield changed its format), an alert goes to every channel configured in adshield.conf (see
 adshield.conf.example): email via an SMTP relay, Telegram, and/or a Home Assistant webhook.
 Repeats are suppressed until the failure changes or REMIND_HOURS pass, and a recovery alert
 is sent once decoding works again. Optionally a Home Assistant sensor is updated every run.
@@ -64,6 +64,8 @@ SHARD_RE = re.compile(r"^(\d)\.([a-z0-9-]+\.[a-z0-9-]+)$")
 
 # Known legitimate two-label bases that also use digit shards.
 DEFAULT_EXCLUDE = {"gravatar.com", "wp.com", "pool.ntp.org"}
+# Shared hosting, where the part after the first label belongs to everybody.
+DEFAULT_EXCLUDE |= {"github.io", "pages.dev", "workers.dev", "web.app", "netlify.app", "vercel.app"}
 
 # Pi-hole statuses meaning the query was answered (i.e. NOT blocked).
 ALLOWED_API = {"FORWARDED", "CACHE", "RETRIED", "RETRIED_DNSSEC", "IN_PROGRESS", "CACHE_STALE"}
@@ -81,8 +83,12 @@ SCRIPT_URLS = [
     "https://bbcdn.githack.com/ad-shield/e/raw/main/index.js",
 ]
 
-# Rotation domains appear in the decoded script as bare origins: "https://<sld>.<tld>".
-ORIGIN_RE = re.compile(r"^https://([a-z0-9-]+\.[a-z]{2,})/?$")
+# Rotation domains appear in the decoded script as origins with no path: "https://<sld>.<tld>",
+# or since e/1.0.14 "https://<word>.<sld>.<tld>". The group is the part to block.
+# "www." is refused (a real site, not a throwaway), and so are second-level suffixes: without
+# that, https://name.co.uk would be read as <word>.co.uk and block the whole of co.uk.
+ORIGIN_RE = re.compile(r"^https://(?!www\.)(?:[a-z0-9-]+\.)?"
+                       r"(?!(?:ac|co|com|edu|gov|net|org)\.)([a-z0-9-]+\.[a-z]{2,})/?$")
 
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 
@@ -353,12 +359,13 @@ class Notifier:
                 print(f"(alerts not configured: see adshield.conf.example, expected at {self.config_path})",
                       file=sys.stderr)
                 return
-            lines = [f"Ad-Shield's script could not be decoded from {len(failures)} of {total} copies.",
-                     "The obfuscation format has probably changed, so upcoming rotation domains",
+            lines = [f"Ad-Shield's script gave no rotation domains from {len(failures)} of {total} copies.",
+                     "Its format has probably changed, so upcoming rotation domains",
                      "are no longer read in advance. The Pi-hole log scan still runs as a backup.",
                      "", "Failures:"]
             lines += [f"  {url}\n      {err}" for url, err in failures]
-            lines += ["", "Fix: update decode_strings() in detect_adshield.py (see README, Limitations).",
+            lines += ["", "Fix: update decode_strings() in detect_adshield.py, or ORIGIN_RE if the copy",
+                      "decoded but had no domains (see README, Limitations).",
                       "Test with: ./detect_adshield.py --no-log --dry-run"]
             if self.send(f"Ad-Shield decoder failed on {len(failures)}/{total} copies",
                          "\n".join(lines), event="decoder_failed"):
@@ -559,6 +566,8 @@ def main():
                 print(f"  {url}\n      download failed: {e}")
                 continue
             decoded += 1
+            if not domains:  # decoded, but nothing in it looks like a domain: the origin format changed
+                decode_failures.append((url, "decoded, but no rotation domains found"))
             domains = [d for d in domains if d not in exclude]
             print(f"  {url} ({ver})\n      {' -> '.join(domains) or '(no domains)'}")
             for d in domains:

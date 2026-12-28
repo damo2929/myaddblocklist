@@ -3,7 +3,7 @@
 # delete or leave blank the rest. adshield.conf is gitignored: it holds tokens and addresses,
 # so keep it out of the repo and readable by root only (chmod 600 adshield.conf).
 #
-# Alerts are sent when Ad-Shield's script can no longer be decoded (and once when it
+# Alerts are sent when Ad-Shield's script can no longer be decoded or has no domains (and once when it
 # recovers). Test every configured channel with:  ./detect_adshield.py --test-alert
 
 # Re-send an unchanged failure alert after this many hours

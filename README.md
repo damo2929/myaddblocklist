@@ -183,7 +183,8 @@ For per-browser coverage of the stage-2 script, add path rules such as
    nothing but numbers and arithmetic. The port was checked against the script's own
    decoder (run once in a Node sandbox): all 3,715 strings matched.
 3. Put the decoded strings back into the source, join split pieces (`"https://nicelyeven.c"+'om'`),
-   and collect every bare-origin `https://<name>.<tld>` URL. Those are the rotation domains.
+   and collect every path-less `https://<name>.<tld>` or `https://<word>.<name>.<tld>` URL.
+   `<name>.<tld>` is the rotation domain. `www.` hosts and suffixes such as `co.uk` are refused.
 
 ### 2. The Pi-hole log (reactive backup)
 
@@ -401,6 +402,11 @@ ssh root@192.168.5.253 'pihole -q 5.nicelyeven.com; tail /var/log/adshield.log; 
   fails. It has happened once so far: on 2026-10-12 the layout changed (decoder function moved
   ahead of the rotation loop, checksum expression starting with a negative term) and only the
   checksum regex needed widening to accept a leading sign.
+- **So does finding the domains in the decoded script.** After 2026-10-30 nothing new was
+  listed for two months: the script had moved from `https://keenalto.com` to
+  `https://noon.youngpencil.pro`, `ORIGIN_RE` only took bare domains, and a copy that decoded
+  with no domains counted as a success. Such a copy is now a decoder failure and raises the
+  same alert.
 - **Log scan has a gap of up to an hour.** A domain that isn't in any script copy is only
   seen after a browser on the network has used it.
 - **Headless Chrome didn't work:** Phoronix shows a Cloudflare bot check on the second page
