@@ -519,3 +519,6 @@
 
 # Auto-detected by detect_adshield.py on 2026-12-28 20:17 from Ad-Shield script
 ||carefulmeadow.info^
+
+# Auto-detected by detect_adshield.py on 2026-12-28 23:17 from Ad-Shield script
+||freshcheese.mobi^
