@@ -528,3 +528,6 @@
 
 # Auto-detected by detect_adshield.py on 2026-12-29 05:17 from Ad-Shield script
 ||besteagle.info^
+
+# Auto-detected by detect_adshield.py on 2026-12-29 08:17 from Ad-Shield script
+||playfulavenue.biz^
