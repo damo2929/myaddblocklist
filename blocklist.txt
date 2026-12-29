@@ -537,3 +537,6 @@
 
 # Auto-detected by detect_adshield.py on 2026-12-29 13:17 from Ad-Shield script
 ||abletomato.com^
+
+# Auto-detected by detect_adshield.py on 2026-12-29 16:17 from Ad-Shield script
+||cougarsand.mobi^
