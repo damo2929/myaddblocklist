@@ -546,3 +546,9 @@
 
 # Auto-detected by detect_adshield.py on 2026-12-30 06:17 from Ad-Shield script
 ||modesthill.info^
+
+# Auto-detected by detect_adshield.py on 2026-12-30 08:17 from Ad-Shield script
+||quietmaple.mobi^
+
+# Auto-detected by detect_adshield.py on 2026-12-30 08:17 from Ad-Shield script
+||waterfallwave.com^
