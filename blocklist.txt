@@ -564,3 +564,6 @@
 
 # Auto-detected by detect_adshield.py on 2026-12-30 16:17 from Ad-Shield script
 ||quietlotus.info^
+
+# Auto-detected by detect_adshield.py on 2026-12-30 18:17 from Ad-Shield script
+||robustspice.mobi^
