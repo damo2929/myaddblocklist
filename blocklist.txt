@@ -591,3 +591,9 @@
 
 # Auto-detected by detect_adshield.py on 2026-12-31 19:17 from Ad-Shield script
 ||keencocoa.pro^
+
+# Auto-detected by detect_adshield.py on 2026-12-31 22:17 from Ad-Shield script
+||keencocoa.mobi^
+
+# Auto-detected by detect_adshield.py on 2026-12-31 22:17 from Ad-Shield script
+||gratefullime.info^
