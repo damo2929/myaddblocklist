@@ -585,3 +585,6 @@
 
 # Auto-detected by detect_adshield.py on 2026-12-31 14:17 from Ad-Shield script
 ||moderntomato.pro^
+
+# Auto-detected by detect_adshield.py on 2026-12-31 17:17 from Ad-Shield script
+||fabulousbasket.com^
