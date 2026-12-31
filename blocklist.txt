@@ -582,3 +582,6 @@
 
 # Auto-detected by detect_adshield.py on 2026-12-31 06:17 from Ad-Shield script
 ||softazalea.com^
+
+# Auto-detected by detect_adshield.py on 2026-12-31 14:17 from Ad-Shield script
+||moderntomato.pro^
