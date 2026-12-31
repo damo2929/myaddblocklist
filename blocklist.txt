@@ -570,3 +570,9 @@
 
 # Auto-detected by detect_adshield.py on 2026-12-30 21:18 from Ad-Shield script
 ||casuallotus.com^
+
+# Auto-detected by detect_adshield.py on 2026-12-31 00:17 from Ad-Shield script
+||bestborder.biz^
+
+# Auto-detected by detect_adshield.py on 2026-12-31 00:17 from Ad-Shield script
+||quietmaple.info^
