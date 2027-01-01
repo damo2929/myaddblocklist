@@ -612,3 +612,6 @@
 
 # Auto-detected by detect_adshield.py on 2027-01-01 07:17 from Ad-Shield script
 ||branchmeadow.mobi^
+
+# Auto-detected by detect_adshield.py on 2027-01-01 10:17 from Ad-Shield script
+||tornadosphere.com^
