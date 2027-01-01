@@ -618,3 +618,6 @@
 
 # Auto-detected by detect_adshield.py on 2027-01-01 16:17 from Ad-Shield script
 ||asterrainstorm.info^
+
+# Auto-detected by detect_adshield.py on 2027-01-01 19:17 from Ad-Shield script
+||betterbrass.mobi^
