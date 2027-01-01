@@ -606,3 +606,6 @@
 
 # Auto-detected by detect_adshield.py on 2027-01-01 02:17 from Ad-Shield script
 ||stonetrail.pro^
+
+# Auto-detected by detect_adshield.py on 2027-01-01 04:17 from Ad-Shield script
+||possumcloud.pro^
