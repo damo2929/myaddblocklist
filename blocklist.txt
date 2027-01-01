@@ -615,3 +615,6 @@
 
 # Auto-detected by detect_adshield.py on 2027-01-01 10:17 from Ad-Shield script
 ||tornadosphere.com^
+
+# Auto-detected by detect_adshield.py on 2027-01-01 16:17 from Ad-Shield script
+||asterrainstorm.info^
