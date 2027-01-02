@@ -624,3 +624,6 @@
 
 # Auto-detected by detect_adshield.py on 2027-01-01 22:17 from Ad-Shield script
 ||alertdish.com^
+
+# Auto-detected by detect_adshield.py on 2027-01-02 00:17 from Ad-Shield script
+||gloriousisland.info^
