@@ -627,3 +627,9 @@
 
 # Auto-detected by detect_adshield.py on 2027-01-02 00:17 from Ad-Shield script
 ||gloriousisland.info^
+
+# Auto-detected by detect_adshield.py on 2027-01-02 03:17 from Ad-Shield script
+||falconocean.mobi^
+
+# Auto-detected by detect_adshield.py on 2027-01-02 03:17 from Ad-Shield script
+||gratefulscarf.info^
